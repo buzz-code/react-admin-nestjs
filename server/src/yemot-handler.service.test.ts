@@ -46,6 +46,7 @@ const baseTexts = [
   { userId: 0, name: 'SYSTEM.REPORT_SUCCESS', description: '', value: 'Report submitted successfully' },
   { userId: 0, name: 'SYSTEM.CLOSED', description: '', value: 'System closed' },
   { userId: 0, name: 'SYSTEM.LATE_DEPARTURE', description: '', value: 'Departure time passed' },
+  { userId: 0, name: 'TRANSPORT.NO_REPORT_TODAY', description: '', value: 'No transport report today' },
   { userId: 0, name: 'STUDENT.NO_CLASS', description: '', value: 'No class found' },
   { userId: 0, name: 'GENERAL.YES', description: '', value: 'Yes' },
   { userId: 0, name: 'GENERAL.NO', description: '', value: 'No' },
@@ -364,6 +365,43 @@ describe('YemotHandlerService — react-admin-nestjs', () => {
     const result = await runner.run(scenario);
     expect(result.passed).toBe(true);
     expect(result.hungup).toBe(true);
+  });
+
+  // 2026-06-17 is a Wednesday, 2026-06-19 a Friday (Israel is UTC+3).
+  it.each([
+    ['Wednesday', 17],
+    ['Friday', 19],
+  ])('no transport day — %s, hangup with NO_REPORT_TODAY before asking for ID', async (_day, date) => {
+    jest.setSystemTime(new Date(Date.UTC(2026, 5, date, 4, 0)));
+
+    const scenario = transportSetup('No transport day').systemHangsUp(/no transport report today/i).build();
+
+    const result = await runner.run(scenario);
+    expect(result.passed).toBe(true);
+    expect(result.hungup).toBe(true);
+    expect(result.saved['KnownAbsence'] ?? []).toHaveLength(0);
+  });
+
+  it('no transport day — Tuesday 23:30 UTC is Wednesday in Israel, hangup with NO_REPORT_TODAY', async () => {
+    jest.setSystemTime(new Date(Date.UTC(2026, 5, 16, 23, 30)));
+
+    const scenario = transportSetup('Wednesday by Israel time').systemHangsUp(/no transport report today/i).build();
+
+    const result = await runner.run(scenario);
+    expect(result.passed).toBe(true);
+  });
+
+  it('Thursday — transport lateness still reported', async () => {
+    jest.setSystemTime(new Date(Date.UTC(2026, 5, 18, 4, 0)));
+
+    const builder = transportSetup('Thursday report');
+    respondToTz(builder, '123456789');
+    respondToTransport(builder, '5');
+    confirmDeparture(builder, true);
+    const scenario = builder.systemHangsUp(/success/i).build();
+
+    const result = await runner.run(scenario);
+    expect(result.passed).toBe(true);
   });
 
   it('before deadline — at 8:49, continues to student input', async () => {
