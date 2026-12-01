@@ -93,6 +93,10 @@ export class YemotHandlerService extends BaseYemotHandlerService {
       await this.hangupWithMessageByKey('SYSTEM.CLOSED');
       return;
     }
+    if (this.isNoTransportDay()) {
+      await this.hangupWithMessageByKey('TRANSPORT.NO_REPORT_TODAY');
+      return;
+    }
     const student = await this.getStudentByInput();
     if (!student) return;
     const alreadyReported = await this.hasReportedToday(student.id);
@@ -379,6 +383,12 @@ export class YemotHandlerService extends BaseYemotHandlerService {
     const minute = israelTime.getMinutes();
 
     return hour > 8 || (hour === 8 && minute >= 50);
+  }
+
+  // No morning transport on Wednesday and Friday, so lateness can't be reported then.
+  private isNoTransportDay(): boolean {
+    const weekday = this.callStartedAt.toLocaleDateString('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short' });
+    return weekday === 'Wed' || weekday === 'Fri';
   }
   private async getStudentByInput(): Promise<Student> {
     let student = null;
