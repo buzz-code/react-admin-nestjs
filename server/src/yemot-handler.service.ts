@@ -390,6 +390,7 @@ export class YemotHandlerService extends BaseYemotHandlerService {
     const weekday = this.callStartedAt.toLocaleDateString('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short' });
     return weekday === 'Wed' || weekday === 'Fri';
   }
+
   private async getStudentByInput(): Promise<Student> {
     let student = null;
     while (!student) {

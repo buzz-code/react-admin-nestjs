@@ -51,7 +51,7 @@ class StudentKlassService<T extends Entity | StudentKlass> extends BaseEntitySer
       const userId = getUserIdFromUser(req.auth);
       const generator = this.reportsDict[req.parsed.extra.report];
       const ids = getAsNumberArray(req.parsed.extra.ids);
-      const studentKlasses = (await this.getManyByIds(req, ids)) as unknown as StudentKlass[];
+      const studentKlasses = (await this.getManyByIds(req, ids)) as StudentKlass[];
       const studentIds = [...new Set(studentKlasses.map((item) => item.studentReferenceId))];
       if (!studentIds.length) return { generator, params: [] };
       const extraParams = { ...req.parsed.extra, ids: studentIds.join(',') };
