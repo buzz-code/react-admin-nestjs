@@ -57,7 +57,7 @@ function getConfig(): BaseEntityModuleOptions {
           { value: 'comments', label: 'הערות' },
         ];
       },
-      getImportDefinition(importFields) {
+      getImportDefinition() {
         return {
           importFields: ['klassId', 'studentReferenceId', '', 'grade', 'estimation', 'comments'],
           specialFields: [
