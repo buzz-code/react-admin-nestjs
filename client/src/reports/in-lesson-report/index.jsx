@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { Container, Paper, Stack } from '@mui/material';
-import { useNotify, useStore } from 'react-admin';
+import { useStore } from 'react-admin';
 import { ReportContext, defaultContextValue } from './context';
 import { LessonSelector } from './LessonSelector';
 import { TeacherSelector } from './TeacherSelector';
@@ -33,7 +33,6 @@ export const InLessonReport = ({
     const [, setFormData] = useStore(`${storePrefix}.form`, null);
     const [, setReportDates] = useStore(`${storePrefix}.reportDates`, null);
     const lateValue = useLateValue();
-    const notify = useNotify();
     useEffect(() => {
         if (teacher && !selectedTeacher) {
             setSelectedTeacher(teacher);

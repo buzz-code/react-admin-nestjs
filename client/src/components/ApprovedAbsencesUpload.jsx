@@ -10,9 +10,6 @@ import Typography from '@mui/material/Typography';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 
-// React-Admin
-import { usePermissions } from 'react-admin';
-
 // Sub-components
 import FileUploadSection from './ApprovedAbsencesUpload/FileUploadSection';
 import PreviewSummary from './ApprovedAbsencesUpload/PreviewSummary';
@@ -26,7 +23,6 @@ import { useFileProcessor } from './ApprovedAbsencesUpload/useFileProcessor';
 import { useApplyAction } from './ApprovedAbsencesUpload/useApplyAction';
 
 const ApprovedAbsencesUpload = () => {
-    const { permissions } = usePermissions();
     const [mode, setMode] = useState('klass');
     const [loading, setLoading] = useState(false);
     const [previewData, setPreviewData] = useState(null);

@@ -63,7 +63,7 @@ function getConfig(): BaseEntityModuleOptions {
         }
         return headers;
       },
-      getImportDefinition(importFields) {
+      getImportDefinition() {
         return {
           importFields: ['klassId', 'studentReferenceId', '', 'lateCount', 'absCount', 'comments'],
           specialFields: [
