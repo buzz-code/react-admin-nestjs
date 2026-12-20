@@ -8,10 +8,8 @@ const PAYMENT_REQUEST_END = '2026-12-25';
 const PAYMENT_REQUEST_MESSAGE = 'הגישה למערכת מסתיימת ביום שישי, ט"ו בטבת תשפ"ז (25.12.2026). להמשך השימוש יש להסדיר את התשלום לפי בקשת התשלום שנשלחה במייל.';
 // Last years' duplicate accounts
 const DEACTIVATE_IDS = [37, 57, 59, 66];
-// Accounts in use that were never marked active
-const ACTIVATE_IDS = [2, 4, 8, 33];
 // Same last day, no payment request mail
-const SAME_END_NO_MAIL_IDS = [2, 4, 8, 33, 65];
+const SAME_END_NO_MAIL_IDS = [65];
 const SAME_END_NO_MAIL_MESSAGE = 'הגישה למערכת מסתיימת ביום שישי, ט"ו בטבת תשפ"ז (25.12.2026). להמשך השימוש יש להסדיר את התשלום.';
 const SCHOOL_YEAR_END = '2027-08-31';
 
@@ -24,7 +22,6 @@ export class SetUserAccessEndDates1797700000000 implements MigrationInterface {
         await queryRunner.query('CREATE TABLE `users_backup_access_dates` AS SELECT `id`, `isPaid`, `additionalData` FROM `users`');
 
         await queryRunner.query(`UPDATE users SET isPaid = 0 WHERE id IN (${ids(DEACTIVATE_IDS)})`);
-        await queryRunner.query(`UPDATE users SET isPaid = 1 WHERE id IN (${ids(ACTIVATE_IDS)})`);
 
         await queryRunner.query(
             `UPDATE users SET additionalData = JSON_SET(COALESCE(NULLIF(additionalData, ''), '{}'), '$.trialEndDate', ?, '$.customTrialMessage', ?, '$.customTrialEndedMessage', NULL)
