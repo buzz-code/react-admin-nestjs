@@ -5,11 +5,14 @@ import { MigrationInterface, QueryRunner } from "typeorm"
 // A backup of isPaid/additionalData is kept in users_backup_access_dates for down().
 const PAYMENT_REQUEST_IDS = [35, 38, 47, 50, 51, 55, 58, 61, 63];
 const PAYMENT_REQUEST_END = '2026-12-25';
-const PAYMENT_REQUEST_MESSAGE = 'הגישה למערכת מסתיימת ביום שישי, ט"ו בטבת תשפ"ז (25.12.2026). להמשך השימוש יש להסדיר את התשלום לפי דרישת התשלום שנשלחה במייל.';
+const PAYMENT_REQUEST_MESSAGE = 'הגישה למערכת מסתיימת ביום שישי, ט"ו בטבת תשפ"ז (25.12.2026). להמשך השימוש יש להסדיר את התשלום לפי בקשת התשלום שנשלחה במייל.';
 // Last years' duplicate accounts
 const DEACTIVATE_IDS = [37, 57, 59, 66];
 // Accounts in use that were never marked active
 const ACTIVATE_IDS = [2, 4, 8, 33];
+// Same last day, no payment request mail
+const SAME_END_NO_MAIL_IDS = [2, 4, 8, 33, 65];
+const SAME_END_NO_MAIL_MESSAGE = 'הגישה למערכת מסתיימת ביום שישי, ט"ו בטבת תשפ"ז (25.12.2026). להמשך השימוש יש להסדיר את התשלום.';
 const SCHOOL_YEAR_END = '2027-08-31';
 
 const ids = (list: number[]) => list.join(', ');
@@ -30,8 +33,14 @@ export class SetUserAccessEndDates1797700000000 implements MigrationInterface {
         );
 
         await queryRunner.query(
+            `UPDATE users SET additionalData = JSON_SET(COALESCE(NULLIF(additionalData, ''), '{}'), '$.trialEndDate', ?, '$.customTrialMessage', ?, '$.customTrialEndedMessage', NULL)
+             WHERE id IN (${ids(SAME_END_NO_MAIL_IDS)})`,
+            [PAYMENT_REQUEST_END, SAME_END_NO_MAIL_MESSAGE],
+        );
+
+        await queryRunner.query(
             `UPDATE users SET additionalData = ${setJson('$.trialEndDate')}
-             WHERE isPaid = 1 AND id NOT IN (${ids(PAYMENT_REQUEST_IDS)})`,
+             WHERE isPaid = 1 AND id NOT IN (${ids([...PAYMENT_REQUEST_IDS, ...SAME_END_NO_MAIL_IDS])})`,
             [SCHOOL_YEAR_END],
         );
     }
