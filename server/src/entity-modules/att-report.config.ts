@@ -78,6 +78,7 @@ function getConfig(): BaseEntityModuleOptions {
       },
     },
     service: AttReportService,
+    readOnlyActions: ['attendanceSheetTemplate'],
   };
 }
 

@@ -66,6 +66,7 @@ function getConfig(): BaseEntityModuleOptions {
       },
     },
     service: AttendanceCleanupRuleService,
+    readOnlyActions: ['preview'],
   };
 }
 

@@ -23,6 +23,7 @@ import { Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { handleError } from '@shared/utils/notifyUtil';
+import { useIsReadOnly } from '@shared/utils/readOnlyUtil';
 import { CommonDatagrid } from '@shared/components/crudContainers/CommonList';
 import { CommonRepresentation } from '@shared/components/CommonRepresentation';
 import { getResourceComponents } from '@shared/components/crudContainers/CommonEntity';
@@ -86,9 +87,12 @@ const RuleResultButton = ({ label, name, icon }) => {
 };
 
 const Datagrid = ({ isAdmin, children, ...props }) => {
+    const isReadOnly = useIsReadOnly();
     const additionalBulkButtons = [
         <RuleResultButton key="preview" label="מי תימחק? (תצוגה מקדימה)" name="preview" icon={<VisibilityIcon />} />,
-        <RuleResultButton key="runNow" label="הרץ עכשיו" name="runNow" icon={<PlayArrowIcon />} />,
+        !isReadOnly && (
+            <RuleResultButton key="runNow" label="הרץ עכשיו" name="runNow" icon={<PlayArrowIcon />} />
+        ),
     ];
 
     return (

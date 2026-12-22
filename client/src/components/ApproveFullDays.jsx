@@ -13,12 +13,15 @@ import CommonReferenceInput from '@shared/components/fields/CommonReferenceInput
 import { AbsenceReasonInput } from 'src/components/AbsenceReasonInput';
 import { filterByUserIdAndYear } from '@shared/components/fields/CommonReferenceInputFilter';
 import { handleActionSuccess, handleError } from '@shared/utils/notifyUtil';
+import { useIsReadOnly } from '@shared/utils/readOnlyUtil';
 import { defaultYearFilter } from '@shared/utils/yearFilter';
 
 export const ApproveFullDays = ({ label }) => {
     const dataProvider = useDataProvider();
     const refresh = useRefresh();
     const notify = useNotify();
+    const isReadOnly = useIsReadOnly();
+    if (isReadOnly) return null;
 
     const handleSave = async (values, onClose) => {
         const row = {

@@ -69,6 +69,7 @@ function getConfig(): BaseEntityModuleOptions {
       },
     },
     service: GradeService,
+    readOnlyActions: ['michlolPopulatedFile'],
   };
 }
 
