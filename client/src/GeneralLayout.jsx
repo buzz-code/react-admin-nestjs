@@ -59,7 +59,8 @@ const customMenuItems = [
             <MenuItemLink key="yemot-simulator" to="/yemot-simulator" primaryText="סימולטור" leftIcon={<CallIcon />} />
         ),
     // permission-based items: show only when not restricted
-    ({ permissions }) =>
+    ({ permissions, isReadOnly }) =>
+        !isReadOnly &&
         isStandardView(permissions) &&
         isScannerUpload(permissions) && (
             <MenuItemLink
@@ -70,7 +71,8 @@ const customMenuItems = [
             />
         ),
     // lesson report links: show when user has lesson-report permission OR when they're in-only mode
-    ({ permissions }) =>
+    ({ permissions, isReadOnly }) =>
+        !isReadOnly &&
         shouldShowLessonReports(permissions) && (
             <MenuItemLink
                 key="in-lesson-report-att"
@@ -79,7 +81,8 @@ const customMenuItems = [
                 leftIcon={<EventAvailableIcon />}
             />
         ),
-    ({ permissions }) =>
+    ({ permissions, isReadOnly }) =>
+        !isReadOnly &&
         shouldShowLessonReports(permissions) &&
         !isTeacherView(permissions) && (
             <MenuItemLink
@@ -118,13 +121,17 @@ const menuGroups = [
             name: 'data',
             icon: <DatasetIcon />,
             routes: [
-                <MenuItemLink
-                    key="approved-absences-upload"
-                    to="/approved-absences-upload"
-                    primaryText="העלאת חיסורים מאושרים"
-                    leftIcon={<FileUploadIcon />}
-                />,
-                ({ permissions }) =>
+                ({ isReadOnly }) =>
+                    !isReadOnly && (
+                        <MenuItemLink
+                            key="approved-absences-upload"
+                            to="/approved-absences-upload"
+                            primaryText="העלאת חיסורים מאושרים"
+                            leftIcon={<FileUploadIcon />}
+                        />
+                    ),
+                ({ permissions, isReadOnly }) =>
+                    !isReadOnly &&
                     isAttendanceSheetImport(permissions) && (
                         <MenuItemLink
                             key="attendance-sheet-import"

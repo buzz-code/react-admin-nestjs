@@ -34,7 +34,7 @@ function askThenReject(builder: YemotScenarioBuilder, prompt: RegExp, response: 
 
 // ---- Shared fixture data ----
 
-const baseUser = { id: 1, phoneNumber: '099999999', name: 'Test User', effective_id: null };
+const baseUser = { id: 1, phoneNumber: '099999999', name: 'Test User', effective_id: null, isPaid: true };
 
 const baseTexts = [
   { userId: 0, name: 'STUDENT.TZ_PROMPT', description: '', value: 'Enter your ID number' },

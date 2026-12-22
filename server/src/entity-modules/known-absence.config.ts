@@ -60,6 +60,7 @@ function getConfig(): BaseEntityModuleOptions {
       },
     },
     service: KnownAbsenceService,
+    readOnlyActions: ['previewByStudentDates'],
   };
 }
 

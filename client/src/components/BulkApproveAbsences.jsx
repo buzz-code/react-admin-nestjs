@@ -17,6 +17,7 @@ import { ActionOrDialogButton } from '@shared/components/crudContainers/ActionOr
 import CommonReferenceInput from '@shared/components/fields/CommonReferenceInput';
 import { handleActionSuccess, handleError } from '@shared/utils/notifyUtil';
 import { useIsApprovedAbsencesBulk } from 'src/utils/appPermissions';
+import { useIsReadOnly } from '@shared/utils/readOnlyUtil';
 import { defaultYearFilter } from '@shared/utils/yearFilter';
 
 export const BulkApproveAbsences = ({ label, name }) => {
@@ -25,7 +26,8 @@ export const BulkApproveAbsences = ({ label, name }) => {
     const refresh = useRefresh();
     const notify = useNotify();
     const canBulkApproveAbsences = useIsApprovedAbsencesBulk();
-    if (!canBulkApproveAbsences) return null;
+    const isReadOnly = useIsReadOnly();
+    if (!canBulkApproveAbsences || isReadOnly) return null;
 
     const handleSave = async (values, onClose) => {
         const payload = values.approvedAbsences.map((row) => ({
