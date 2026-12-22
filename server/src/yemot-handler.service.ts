@@ -8,12 +8,13 @@ import { KnownAbsence } from './db/entities/KnownAbsence.entity';
 import { StudentKlass } from './db/entities/StudentKlass.entity';
 import { Teacher } from './db/entities/Teacher.entity';
 import { Klass } from './db/entities/Klass.entity';
+import { KlassTypeEnum } from './db/entities/KlassType.entity';
 import { AttReport } from './db/entities/AttReport.entity';
 import { ReportGroup } from './db/entities/ReportGroup.entity';
 import { ReportGroupSession } from './db/entities/ReportGroupSession.entity';
 import { LessonSchedule } from './db/entities/LessonSchedule.entity';
 import { Lesson } from './db/entities/Lesson.entity';
-import { Between, In, Like } from 'typeorm';
+import { Between, In } from 'typeorm';
 import { HangupError } from 'yemot-router2';
 
 const SCHEDULE_MATCH_TOLERANCE_MINUTES = 90;
@@ -459,21 +460,23 @@ export class YemotHandlerService extends BaseYemotHandlerService {
 
   private async createAbsenceRecord(student: Student, transportation: Transportation) {
     const absenceRepo = this.dataSource.getRepository(KnownAbsence);
-    const studentKlasses = await this.dataSource.getRepository(StudentKlass).findBy({
-      userId: this.user.id,
-      studentReferenceId: student.id,
+    const studentKlasses = await this.dataSource.getRepository(StudentKlass).find({
+      where: { userId: this.user.id, studentReferenceId: student.id },
+      relations: { klass: { klassType: true } },
+      order: { id: 'ASC' },
     });
     if (!studentKlasses.length) {
       await this.hangupWithMessageByKey('STUDENT.NO_CLASS');
       return;
     }
-    // Transport lateness belongs to the student's morning klass ("בוקר ...") when she has one
-    const morningKlass = await this.dataSource.getRepository(Klass).findOneBy({
-      userId: this.user.id,
-      id: In(studentKlasses.map((sk) => sk.klassReferenceId)),
-      year: getCurrentHebrewYear(),
-      name: Like('בוקר%'),
-    });
+    // Transport lateness belongs to the student's base klass, never to her morning klass ("בוקר ...")
+    const currentKlasses = studentKlasses.filter(
+      ({ klass }) => klass?.year === getCurrentHebrewYear() && !klass.name.startsWith('בוקר'),
+    );
+    const baseKlass =
+      currentKlasses.find(({ klass }) => klass.klassType?.klassTypeEnum === KlassTypeEnum.baseKlass) ??
+      currentKlasses[0] ??
+      studentKlasses[0];
     const newAbsence = absenceRepo.create({
       userId: this.user.id,
       studentTz: student.tz,
@@ -482,7 +485,7 @@ export class YemotHandlerService extends BaseYemotHandlerService {
       absnceCount: 1,
       isApproved: true,
       comment: `איחור של הסעה  ${transportation.key}`,
-      klassReferenceId: morningKlass?.id ?? studentKlasses[0].klassReferenceId,
+      klassReferenceId: baseKlass.klassReferenceId,
       absnceCode: Number(this.user.additionalData?.transportAbsenceCode) || null,
     });
     await absenceRepo.save(newAbsence);
