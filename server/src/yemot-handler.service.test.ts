@@ -279,20 +279,27 @@ describe('YemotHandlerService — react-admin-nestjs', () => {
     expect(result.hungup).toBe(true);
   });
 
-  it('morning klass — transport lateness saved on the "בוקר" klass, not the base klass', async () => {
+  it.each([
+    ['typed base klass wins over other klasses', 'כיתת אם', 202],
+    ['no typed base klass — first klass that is not the morning one', 'אחר', 203],
+  ])('transport lateness saved on the base klass, not the "בוקר" klass: %s', async (_case, klassTypeEnum, expected) => {
     jest.setSystemTime(israelTimeAt(7, 0));
     const year = getCurrentHebrewYear();
 
-    const builder = transportSetup('Morning klass', {
-      studentKlass: { ...defaultStudentKlass, year },
+    const builder = transportSetup('Base klass', {
       extraSeeds: {
+        KlassType: [{ id: 300, userId: 1, key: 1, name: 'type', klassTypeEnum }],
         Klass: [
-          { id: 200, userId: 1, key: 1, name: 'ה1', year },
-          { id: 201, userId: 1, key: 2, name: 'בוקר ה1', year },
+          { id: 200, userId: 1, key: 1, name: 'ד1', year: year - 1, klassTypeReferenceId: 300 },
+          { id: 201, userId: 1, key: 2, name: 'בוקר ה1', year, klassTypeReferenceId: 300 },
+          { id: 203, userId: 1, key: 3, name: 'מסלול', year },
+          { id: 202, userId: 1, key: 4, name: 'ה1', year, klassTypeReferenceId: 300 },
         ],
         StudentKlass: [
-          { ...defaultStudentKlass, year },
+          { id: 50, userId: 1, studentReferenceId: 100, klassReferenceId: 200, year: year - 1 },
           { id: 51, userId: 1, studentReferenceId: 100, klassReferenceId: 201, year },
+          { id: 52, userId: 1, studentReferenceId: 100, klassReferenceId: 203, year },
+          { id: 53, userId: 1, studentReferenceId: 100, klassReferenceId: 202, year },
         ],
         KnownAbsence: [],
       },
@@ -305,7 +312,7 @@ describe('YemotHandlerService — react-admin-nestjs', () => {
     const result = await runner.run(scenario);
     expect(result.passed).toBe(true);
     expect(result.saved['KnownAbsence']).toHaveLength(1);
-    expect(result.saved['KnownAbsence'][0].klassReferenceId).toBe(201);
+    expect(result.saved['KnownAbsence'][0].klassReferenceId).toBe(expected);
   });
 
   it('transport lateness gets the absence code from settings', async () => {
@@ -339,7 +346,7 @@ describe('YemotHandlerService — react-admin-nestjs', () => {
     expect(result.saved['KnownAbsence'][0].absnceCode ?? null).toBeNull();
   });
 
-  it('no morning klass — transport lateness falls back to the student klass', async () => {
+  it('single klass — transport lateness saved on it', async () => {
     jest.setSystemTime(israelTimeAt(7, 0));
     const year = getCurrentHebrewYear();
 
