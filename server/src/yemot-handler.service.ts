@@ -469,13 +469,16 @@ export class YemotHandlerService extends BaseYemotHandlerService {
       await this.hangupWithMessageByKey('STUDENT.NO_CLASS');
       return;
     }
-    // Transport lateness belongs to the student's base klass, never to her morning klass ("בוקר ...")
-    const currentKlasses = studentKlasses.filter(
-      ({ klass }) => klass?.year === getCurrentHebrewYear() && !klass.name.startsWith('בוקר'),
-    );
+    // Transport lateness belongs to the student's base klass, never to her morning klass ("בוקר ...").
+    // The morning klass is named after the base klass ("בוקר ה1" for "ה1"), so a match by name comes first.
+    const currentKlasses = studentKlasses.filter(({ klass }) => klass?.year === getCurrentHebrewYear());
+    const isMorning = ({ klass }: StudentKlass) => klass.name.startsWith('בוקר');
+    const morningBaseNames = currentKlasses.filter(isMorning).map(({ klass }) => klass.name.replace('בוקר', '').trim());
+    const otherKlasses = currentKlasses.filter((sk) => !isMorning(sk));
     const baseKlass =
-      currentKlasses.find(({ klass }) => klass.klassType?.klassTypeEnum === KlassTypeEnum.baseKlass) ??
-      currentKlasses[0] ??
+      otherKlasses.find(({ klass }) => morningBaseNames.includes(klass.name.trim())) ??
+      otherKlasses.find(({ klass }) => klass.klassType?.klassTypeEnum === KlassTypeEnum.baseKlass) ??
+      otherKlasses[0] ??
       studentKlasses[0];
     const newAbsence = absenceRepo.create({
       userId: this.user.id,

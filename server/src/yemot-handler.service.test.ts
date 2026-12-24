@@ -280,20 +280,21 @@ describe('YemotHandlerService — react-admin-nestjs', () => {
   });
 
   it.each([
-    ['typed base klass wins over other klasses', 'כיתת אם', 202],
-    ['no typed base klass — first klass that is not the morning one', 'אחר', 203],
-  ])('transport lateness saved on the base klass, not the "בוקר" klass: %s', async (_case, klassTypeEnum, expected) => {
+    ['klass named like the morning klass wins over a typed klass', 'בוקר ה1', 203, 202],
+    ['no name match — typed base klass wins over an earlier klass', 'בוקר', 202, 202],
+    ['no name match or typed base klass — first klass that is not the morning one', 'בוקר', null, 203],
+  ])('transport lateness saved on the base klass, not the "בוקר" klass: %s', async (_case, morningName, typedKlassId, expected) => {
     jest.setSystemTime(israelTimeAt(7, 0));
     const year = getCurrentHebrewYear();
 
     const builder = transportSetup('Base klass', {
       extraSeeds: {
-        KlassType: [{ id: 300, userId: 1, key: 1, name: 'type', klassTypeEnum }],
+        KlassType: [{ id: 300, userId: 1, key: 1, name: 'type', klassTypeEnum: 'כיתת אם' }],
         Klass: [
           { id: 200, userId: 1, key: 1, name: 'ד1', year: year - 1, klassTypeReferenceId: 300 },
-          { id: 201, userId: 1, key: 2, name: 'בוקר ה1', year, klassTypeReferenceId: 300 },
-          { id: 203, userId: 1, key: 3, name: 'מסלול', year },
-          { id: 202, userId: 1, key: 4, name: 'ה1', year, klassTypeReferenceId: 300 },
+          { id: 201, userId: 1, key: 2, name: morningName, year, klassTypeReferenceId: 300 },
+          { id: 203, userId: 1, key: 3, name: 'מסלול', year, klassTypeReferenceId: typedKlassId === 203 ? 300 : null },
+          { id: 202, userId: 1, key: 4, name: 'ה1', year, klassTypeReferenceId: typedKlassId === 202 ? 300 : null },
         ],
         StudentKlass: [
           { id: 50, userId: 1, studentReferenceId: 100, klassReferenceId: 200, year: year - 1 },
