@@ -315,6 +315,35 @@ describe('YemotHandlerService — react-admin-nestjs', () => {
     expect(result.saved['KnownAbsence'][0].klassReferenceId).toBe(expected);
   });
 
+  it.each([
+    ['filled with the morning lesson of the base klass', 'בוקר ה1', 801],
+    ['left empty when the base klass has no morning lesson', 'בוקר ה2', null],
+  ])('transport lateness lesson: %s', async (_case, lessonName, expected) => {
+    jest.setSystemTime(israelTimeAt(7, 0));
+    const year = getCurrentHebrewYear();
+
+    const builder = transportSetup('Morning lesson', {
+      studentKlass: { ...defaultStudentKlass, year },
+      extraSeeds: {
+        Klass: [{ id: 200, userId: 1, key: 1, name: 'ה1', year }],
+        Lesson: [
+          { id: 800, userId: 1, key: 5, name: 'בוקר ה1', year: year - 1 },
+          { id: 801, userId: 1, key: 5, name: lessonName, year },
+        ],
+        KnownAbsence: [],
+      },
+    });
+    respondToTz(builder, '123456789');
+    respondToTransport(builder, '5');
+    confirmDeparture(builder, true);
+    const scenario = builder.systemHangsUp(/success/i).build();
+
+    const result = await runner.run(scenario);
+    expect(result.passed).toBe(true);
+    expect(result.saved['KnownAbsence'][0].klassReferenceId).toBe(200);
+    expect(result.saved['KnownAbsence'][0].lessonReferenceId).toBe(expected);
+  });
+
   it('transport lateness gets the absence code from settings', async () => {
     jest.setSystemTime(israelTimeAt(7, 0));
 
