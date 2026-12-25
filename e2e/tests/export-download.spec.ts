@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import fs from 'fs';
-import { registerTestUser, loginThroughUi, markUserAsPaid } from './helpers';
+import { registerTestUser, loginThroughUi } from './helpers';
 
 // Downloads a real Excel export of a real list. jsdom cannot exercise this
 // at all: the server builds actual .xlsx bytes (see server/shared's
@@ -12,14 +12,6 @@ import { registerTestUser, loginThroughUi, markUserAsPaid } from './helpers';
 // not just that clicking the button doesn't throw.
 test('exports a real, non-empty Excel file for a resource', async ({ page }) => {
   const { username, password } = await registerTestUser();
-
-  // Exporting is gated on the user's isPaid flag (see server/shared's
-  // base-entity.util validateUserHasPaid). There is no self-service way to
-  // become paid through the app itself — billing happens outside it — so
-  // this reaches directly into the DB, same as registerTestUser reaches
-  // around the UI via the API: setup for the flow under test, not the flow
-  // itself.
-  await markUserAsPaid(username);
 
   await loginThroughUi(page, username, password);
 

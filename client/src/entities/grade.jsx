@@ -104,7 +104,6 @@ export const Datagrid = ({ isAdmin, children, ...props }) => {
             />
             <CommonYearField />
             <DateField source="reportDate" />
-            {/* <NumberField source="howManyLessons" /> */}
             <NumberField source="grade" />
             <TextField source="estimation" />
             <TextField source="comments" />
@@ -144,7 +143,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
                 dynamicFilter={filterByUserIdAndYear}
             />
             <DateInput source="reportDate" validate={required()} />
-            {/* <NumberInput source="howManyLessons" /> */}
             <NumberInput source="grade" validate={required()} />
             <TextInput source="estimation" validate={maxLength(500)} />
             <TextInput source="comments" validate={maxLength(500)} />

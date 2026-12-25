@@ -16,14 +16,10 @@ export const InLessonReport = ({
     Datagrid,
     handleSuccess,
     setDataToSave,
-    setSignatureMetadata,
     data,
     saveData,
     isShowLate,
     isStartWithTeacher,
-    dataProvider,
-    hasReportGroupPermission,
-    preSaveHook,
     teacher,
 }) => {
     const storePrefix = gradeMode ? 'InLessonReport.Grade' : 'InLessonReport.Att';

@@ -165,9 +165,7 @@ export const Datagrid = ({ isAdmin, children, ...props }) => {
             <CommonHebrewDateField source="reportDate" />
             <NumberField source="howManyLessons" />
             <NumberField source="absCount" />
-            {/* <NumberField source="approvedAbsCount" /> */}
             <TextField source="comments" />
-            {/* <TextField source="sheetName" /> */}
             {isAdmin && <DateField showDate showTime source="createdAt" />}
             {isAdmin && <DateField showDate showTime source="updatedAt" />}
         </CommonDatagrid>
