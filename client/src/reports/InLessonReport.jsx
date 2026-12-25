@@ -47,7 +47,6 @@ export default ({ gradeMode = false }) => {
         [entityLabel],
     );
     const [dataToSave, setDataToSave] = useState(null);
-    const [signatureMetadata, setSignatureMetadata] = useState(null);
     const { value: teacher } = useObjectStore('teacher');
 
     // Pre-save hook: creates ReportGroup & Sessions only when actually saving
@@ -133,7 +132,7 @@ export default ({ gradeMode = false }) => {
         resource,
         fileName,
         dataToSave,
-        signatureMetadata,
+        null,
         IN_LESSON_FILE_SOURCE,
         preSaveHook,
     );
@@ -150,14 +149,10 @@ export default ({ gradeMode = false }) => {
             fileName={fileName}
             handleSuccess={handleSuccess}
             setDataToSave={setDataToSave}
-            setSignatureMetadata={setSignatureMetadata}
             data={data}
             saveData={saveData}
             isShowLate={isShowLate}
             isStartWithTeacher={isStartWithTeacher}
-            dataProvider={dataProvider}
-            hasReportGroupPermission={hasReportGroupPermission}
-            preSaveHook={preSaveHook}
             teacher={teacher}
         />
     );

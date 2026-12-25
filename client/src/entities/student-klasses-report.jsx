@@ -70,10 +70,6 @@ const Datagrid = ({ isAdmin, children, ...props }) => {
                 <TextField source="tz" />
             </MultiReferenceField>
             <CommonYearField />
-            {/* <TextField source="klasses1" />
-            <TextField source="klasses2" />
-            <TextField source="klasses3" />
-            <TextField source="klassesNull" /> */}
             <MultiReferenceArrayField
                 source="klassReferenceId1"
                 reference="klass"

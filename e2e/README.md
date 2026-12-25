@@ -92,11 +92,8 @@ in through the actual UI form.
   didn't throw). `klass_type` is used because, as a non-admin user, it only
   needs two plain fields (no reference-picker dropdown to drive).
 - `tests/export-download.spec.ts` — downloads a real Excel export and checks
-  the file is non-empty. Exporting is gated on the user's `isPaid` flag, which
-  nothing in the app itself can set for a fresh registration, so
-  `tests/helpers.ts`'s `markUserAsPaid()` reaches directly into the database —
-  setup for the flow under test, same reasoning as `registerTestUser()`
-  reaching around the UI via the API.
+  the file is non-empty. Needs no extra setup: exporting is open to every user,
+  including one whose access end date has passed (read-only).
 
 ## What this catches that jsdom smoke tests don't
 

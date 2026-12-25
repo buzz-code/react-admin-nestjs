@@ -120,9 +120,7 @@ export const Datagrid = ({ isAdmin, children, ...props }) => {
             <CommonHebrewDateField source="reportDate" />
             <NumberField source="howManyLessons" />
             <NumberField source="absCount" />
-            {/* <NumberField source="approvedAbsCount" /> */}
             <TextField source="comments" />
-            {/* <TextField source="sheetName" /> */}
             {isAdmin && <DateField showDate showTime source="createdAt" />}
             {isAdmin && <DateField showDate showTime source="updatedAt" />}
         </CommonDatagrid>
@@ -164,10 +162,8 @@ export const Inputs = ({ isCreate, isAdmin }) => {
             <DateInput source="reportDate" validate={required()} />
             <NumberInput source="howManyLessons" defaultValue={1} validate={minValue(1)} />
             <NumberInput source="absCount" defaultValue={0} />
-            {/* <NumberInput source="approvedAbsCount" defaultValue={0} /> */}
             <TextInput source="comments" validate={maxLength(500)} />
             <CommonYearInput />
-            {/* <TextInput source="sheetName" validate={maxLength(100)} /> */}
             {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
             {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>

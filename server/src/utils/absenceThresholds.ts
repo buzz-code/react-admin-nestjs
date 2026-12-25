@@ -1,5 +1,3 @@
-import { findByThreshold } from '@shared/utils/reportData.util';
-
 export const ABSENCE_THRESHOLDS = [
   { min: 0.8, argb: 'FFFF0000' },
   { min: 0.6, argb: 'FFFF6666' },
@@ -8,7 +6,3 @@ export const ABSENCE_THRESHOLDS = [
 ] as const;
 
 export type AbsenceThreshold = (typeof ABSENCE_THRESHOLDS)[number];
-
-export function getThresholdArgb(ratio: number | null): string | null {
-  return findByThreshold(ratio, ABSENCE_THRESHOLDS, 'min', 'argb');
-}

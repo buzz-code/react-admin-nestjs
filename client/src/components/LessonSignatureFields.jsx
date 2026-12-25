@@ -3,7 +3,7 @@ import { required } from 'react-admin';
 import SignatureInput from '@shared/components/fields/signature/SignatureInput';
 import { useIsLessonSignature } from 'src/utils/appPermissions';
 
-const LessonSignatureFields = ({ record }) => {
+const LessonSignatureFields = () => {
     const hasPermission = useIsLessonSignature();
 
     if (!hasPermission) return null;
