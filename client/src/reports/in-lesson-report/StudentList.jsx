@@ -247,7 +247,7 @@ const ReportItemInputs = ({ index, columns, studentId, lessonCount, ...rest }) =
                 // MUI Slider throws "Invalid array length" on a negative max, which takes down the whole page
                 <CommonSliderInput
                     source={`${studentId}.${column.id}_${index}`}
-                    max={lessonCount < 0 ? 0 : lessonCount}
+                    max={Math.max(0, lessonCount || 0)}
                     {...rest}
                 />
             )}
