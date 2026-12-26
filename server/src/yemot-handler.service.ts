@@ -477,6 +477,14 @@ export class YemotHandlerService extends BaseYemotHandlerService {
       currentKlasses.find(({ klass }) => klass.klassType?.klassTypeEnum === KlassTypeEnum.baseKlass) ??
       currentKlasses[0] ??
       studentKlasses[0];
+    // Her morning lesson is named after the base klass ("בוקר ה1" for "ה1"); without one the lesson stays empty
+    const morningLesson =
+      baseKlass.klass &&
+      (await this.dataSource.getRepository(Lesson).findOne({
+        where: { userId: this.user.id, year: getCurrentHebrewYear(), name: `בוקר ${baseKlass.klass.name}` },
+        select: { id: true },
+        order: { id: 'ASC' },
+      }));
     const newAbsence = absenceRepo.create({
       userId: this.user.id,
       studentTz: student.tz,
@@ -486,6 +494,7 @@ export class YemotHandlerService extends BaseYemotHandlerService {
       isApproved: true,
       comment: `איחור של הסעה  ${transportation.key}`,
       klassReferenceId: baseKlass.klassReferenceId,
+      lessonReferenceId: morningLesson?.id ?? null,
       absnceCode: Number(this.user.additionalData?.transportAbsenceCode) || null,
     });
     await absenceRepo.save(newAbsence);
