@@ -1,4 +1,4 @@
-import { FormDataConsumer, SimpleForm, NumberInput, RecordContextProvider, useStore } from 'react-admin';
+import { FormDataConsumer, SimpleForm, NumberInput, RecordContextProvider, minValue, useStore } from 'react-admin';
 import Divider from '@mui/material/Divider';
 import { ReportHeader } from './ReportHeader';
 import { getDefaultReportDate, StudentList } from './StudentList';
@@ -18,7 +18,14 @@ export const MainReport = ({ gradeMode, handleSave, storePrefix }) => {
                     {({ formData }) => (
                         <RecordContextProvider value={formData}>
                             {!gradeMode && (
-                                <NumberInput source="howManyLessons" label="מספר שיעורים" defaultValue={1} fullWidth />
+                                <NumberInput
+                                    source="howManyLessons"
+                                    label="מספר שיעורים"
+                                    defaultValue={1}
+                                    min={0}
+                                    validate={minValue(0)}
+                                    fullWidth
+                                />
                             )}
                             <Divider />
                             <StudentList reportDates={reportDates} setReportDates={setReportDates} />

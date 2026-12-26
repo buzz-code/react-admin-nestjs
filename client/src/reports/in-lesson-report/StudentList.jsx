@@ -134,6 +134,7 @@ export const StudentList = ({ reportDates, setReportDates }) => {
                                         source={`lessonDetails[${index}].howManyLessons`}
                                         label="מספר שיעורים לתאריך זה"
                                         helperText="ריק = לפי מספר השיעורים המשותף למעלה"
+                                        min={0}
                                         validate={[minValue(0), maxValue(1_000_000)]}
                                         fullWidth
                                     />
@@ -243,7 +244,12 @@ const ReportItemInputs = ({ index, columns, studentId, lessonCount, ...rest }) =
                     {...rest}
                 />
             ) : (
-                <CommonSliderInput source={`${studentId}.${column.id}_${index}`} max={lessonCount} {...rest} />
+                // MUI Slider throws "Invalid array length" on a negative max, which takes down the whole page
+                <CommonSliderInput
+                    source={`${studentId}.${column.id}_${index}`}
+                    max={Math.max(0, lessonCount || 0)}
+                    {...rest}
+                />
             )}
         </TableCell>
     ));
