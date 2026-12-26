@@ -38,7 +38,9 @@ export const LessonSelector = ({ onLessonFound, selectedTeacher }) => {
                 filter: lessonFilter,
             });
             if (!lesson) {
-                throw new Error('Lesson not found');
+                // Wrong lesson key typed by the user: show the notice, no console error
+                notify('ra.message.lesson_not_found', { type: 'error' });
+                return;
             }
 
             const allStudents = await Promise.all(
