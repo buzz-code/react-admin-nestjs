@@ -13,6 +13,7 @@ const options = {
     organizationIdentifier: 'default',
     insecureHTTP: false,
     apiVersion: 'v1',
+    sessionReplay: false,
 };
 
 if (!isDevMode) {
