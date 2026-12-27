@@ -184,6 +184,10 @@ jobs:
           # doesn't exist — which is always the case on this runner.
           npx playwright install --with-deps chromium
 
+      - name: Warm up client
+        working-directory: ./e2e
+        run: node warmup.js
+
       - name: Run E2E tests
         working-directory: ./e2e
         run: yarn test
