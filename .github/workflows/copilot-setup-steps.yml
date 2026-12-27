@@ -34,6 +34,7 @@ jobs:
         with:
           # Initialize git submodules for shared components
           submodules: recursive
+          token: ${{ secrets.SHARED_REPOS_TOKEN || github.token }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
