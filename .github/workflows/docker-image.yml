@@ -18,6 +18,7 @@ jobs:
         uses: actions/checkout@v2
         with:
           submodules: recursive
+          token: ${{ secrets.SHARED_REPOS_TOKEN || github.token }}
 
       - uses: dorny/paths-filter@v2
         id: changes

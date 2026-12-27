@@ -189,7 +189,7 @@ const importer = {
 };
 
 const additionalListActions = [
-    <BulkApproveAbsences key="approvedAbsences" label="אישור חיסורים לתלמידה" name="approvedAbsences" />,
+    <BulkApproveAbsences key="approvedAbsences" label="אישור חיסורים לתלמידה" />,
     <ApproveFullDays key="approveFullDays" label="אישור ימים מלאים" />,
 ];
 

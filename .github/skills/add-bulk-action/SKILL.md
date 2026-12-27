@@ -67,7 +67,7 @@ Common props: `name` (must match the server-side `action` string), `label`, `ico
 - Server: `server/src/entity-modules/klass.config.ts` — `KlassService.doAction`, `case 'fixReferences'`
 - Shared util: `server/shared/utils/entity/fixReference.util.ts`
 
-Other examples worth reading: `klass.jsx` also has `klassAttendanceReport` (a `BulkReportButton` with a params dialog and file download), and `user.jsx` has `bulkUpdatePaid`.
+Other examples worth reading: `klass.jsx` also has `klassAttendanceReport` (a `BulkReportButton` with a params dialog and file download), and the shared `user.jsx` has an admin-only `BulkActionButton` with a single input.
 
 ## Troubleshooting
 

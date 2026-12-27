@@ -20,7 +20,7 @@ import { useIsApprovedAbsencesBulk } from 'src/utils/appPermissions';
 import { useIsReadOnly } from '@shared/utils/readOnlyUtil';
 import { defaultYearFilter } from '@shared/utils/yearFilter';
 
-export const BulkApproveAbsences = ({ label, name }) => {
+export const BulkApproveAbsences = ({ label }) => {
     const dataProvider = useDataProvider();
     const resource = useResourceContext();
     const refresh = useRefresh();
