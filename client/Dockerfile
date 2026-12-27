@@ -1,4 +1,4 @@
-FROM node:18-alpine AS development
+FROM node:24-alpine AS development
 
 RUN apk add --no-cache git
 
@@ -14,7 +14,7 @@ WORKDIR /app
 CMD ["yarn", "start"]
 
 
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 
 RUN apk add git
 

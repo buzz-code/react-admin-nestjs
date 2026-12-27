@@ -45,7 +45,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'yarn'
           cache-dependency-path: server/yarn.lock
       - run: yarn
@@ -66,7 +66,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'yarn'
           cache-dependency-path: client/yarn.lock
       - run: yarn
@@ -110,7 +110,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       # data.sql (the run-without-docker checkpoint dump) both creates the
       # schema/seed data and grants mysql_user its privileges, but assumes
