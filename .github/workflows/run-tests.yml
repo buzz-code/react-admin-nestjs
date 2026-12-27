@@ -191,7 +191,7 @@ jobs:
       - name: Debug dump (temporary)
         if: failure()
         run: |
-          cat e2e/test-results/*/error-context.md || true
+          (cd e2e && node debug/probe.js) || true
           tail -150 /tmp/client.log || true
           tail -80 /tmp/server.log || true
 
