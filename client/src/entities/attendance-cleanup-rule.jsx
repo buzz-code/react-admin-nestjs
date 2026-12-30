@@ -118,7 +118,6 @@ const Datagrid = ({ isAdmin, children, ...props }) => {
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <TextInput source="name" helperText="שם לזיהוי הכלל, לדוגמה: ניקוי תפילה יום חמישי" />
             <CommonReferenceInput

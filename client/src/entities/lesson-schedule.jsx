@@ -1,7 +1,6 @@
 import {
     DateField,
     DateInput,
-    DateTimeInput,
     NumberInput,
     ReferenceField,
     required,
@@ -71,7 +70,6 @@ const Datagrid = ({ isAdmin, children, ...props }) => {
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <TextInput source="organizationalYear" />
             <CommonTimeInput source="startTime" />
@@ -96,8 +94,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
                 validate={required()}
             />
             <CommonYearInput />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

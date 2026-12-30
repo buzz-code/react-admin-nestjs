@@ -4,7 +4,6 @@ import {
     ReferenceField,
     DateField,
     DateInput,
-    DateTimeInput,
     BooleanInput,
     NumberInput,
     NumberField,
@@ -107,7 +106,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
     const unique = useUnique({ dynamicFilter: { year: 'year' } });
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <NumberInput source="key" validate={[required(), unique()]} />
             <TextInput source="name" validate={[required(), maxLength(500)]} />
@@ -122,8 +120,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
             <CommonReferenceInput source="teacherReferenceId" reference="teacher" dynamicFilter={filterByUserId} />
             <NumberInput source="order" helperText="מספר נמוך = מופיע קודם" />
             <CommonYearInput />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

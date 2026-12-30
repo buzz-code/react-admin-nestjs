@@ -1,6 +1,5 @@
 import {
     DateField,
-    DateTimeInput,
     ReferenceField,
     required,
     TextField,
@@ -48,7 +47,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
     const unique = useUnique();
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
 
             <NumberInput source="key" validate={[required(), unique()]} />
@@ -56,9 +54,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
             <CommonYearInput validate={required()} />
 
             <TextInput source="description" multiline validate={maxLength(1000)} />
-
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

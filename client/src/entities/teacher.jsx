@@ -1,7 +1,6 @@
 import {
     ArrayInput,
     DateField,
-    DateTimeInput,
     email,
     EmailField,
     FunctionField,
@@ -63,7 +62,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
     const unique = useUnique();
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <TextInput source="tz" validate={[required(), maxLength(10), unique()]} />
             <TextInput source="name" validate={[required(), maxLength(500)]} />
@@ -77,8 +75,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
                 </SimpleFormIterator>
             </ArrayInput>
             <TextInput source="comment" validate={maxLength(1000)} />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

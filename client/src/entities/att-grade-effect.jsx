@@ -1,10 +1,8 @@
 import {
     NumberInput,
     TextField,
-    TextInput,
     ReferenceField,
     DateField,
-    DateTimeInput,
     required,
 } from 'react-admin';
 import { CommonDatagrid } from '@shared/components/crudContainers/CommonList';
@@ -39,7 +37,6 @@ const Datagrid = ({ isAdmin, children, ...props }) => {
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <NumberInput source="percents" />
             <NumberInput source="count" />
@@ -48,8 +45,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
                 source="effectPercent"
                 helperText="אחוז מהציון המקורי, גדול מ-0 (יש למלא שדה זה או את שדה ההשפעה)"
             />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

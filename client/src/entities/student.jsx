@@ -2,7 +2,6 @@ import {
     BooleanField,
     BooleanInput,
     DateField,
-    DateTimeInput,
     Labeled,
     maxLength,
     NullableBooleanInput,
@@ -68,7 +67,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
     const unique = useUnique();
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <TextInput source="tz" validate={[required(), maxLength(10), unique()]} />
             <TextInput source="studentNumber" validate={[maxLength(20), unique()]} />
@@ -77,8 +75,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
             <TextInput source="phone" validate={[maxLength(1000)]} />
             <TextInput source="address" validate={[maxLength(1000)]} />
             <BooleanInput source="isActive" defaultValue={true} />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
             {!isCreate && (
                 <Labeled label="שיוך לכיתות">
                     <ReferenceManyField reference="student_klass" target="studentReferenceId">

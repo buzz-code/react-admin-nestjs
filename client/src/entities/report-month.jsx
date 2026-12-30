@@ -1,7 +1,6 @@
 import {
     DateField,
     DateInput,
-    DateTimeInput,
     maxLength,
     ReferenceField,
     required,
@@ -52,15 +51,12 @@ export const semesterChoices = semesterEnum.map((item) => ({ id: item, name: ite
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <TextInput source="name" validate={[required(), maxLength(500)]} />
             <DateInput source="startDate" validate={required()} />
             <DateInput source="endDate" validate={required()} />
             <CommonAutocompleteInput source="semester" choices={semesterChoices} validate={required()} />
             <CommonYearInput />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };
