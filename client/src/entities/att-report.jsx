@@ -1,7 +1,6 @@
 import {
     DateField,
     DateInput,
-    DateTimeInput,
     NumberField,
     NumberInput,
     TextField,
@@ -132,7 +131,6 @@ export const Inputs = ({ isCreate, isAdmin }) => {
 
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <CommonReferenceInput
                 source="studentReferenceId"
@@ -164,8 +162,6 @@ export const Inputs = ({ isCreate, isAdmin }) => {
             <NumberInput source="absCount" defaultValue={0} />
             <TextInput source="comments" validate={maxLength(500)} />
             <CommonYearInput />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

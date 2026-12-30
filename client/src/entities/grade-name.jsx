@@ -4,7 +4,6 @@ import {
     TextInput,
     ReferenceField,
     DateField,
-    DateTimeInput,
     required,
     maxLength,
 } from 'react-admin';
@@ -47,13 +46,10 @@ const Datagrid = ({ isAdmin, children, ...props }) => {
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <NumberInput source="key" validate={required()} />
             <TextInput source="name" validate={[maxLength(500)]} />
             <CommonReferenceInput source="klassTypeReferenceId" reference="klass_type" dynamicFilter={filterByUserId} />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

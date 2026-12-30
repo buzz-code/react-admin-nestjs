@@ -1,6 +1,5 @@
 import {
     DateField,
-    DateTimeInput,
     ReferenceField,
     required,
     TextField,
@@ -51,7 +50,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
     const unique = useUnique({ dynamicFilter: { year: 'year' } });
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <TextInput source="name" validate={[required(), maxLength(100), unique()]} />
             <NumberInput source="quota" step={1} validate={[required()]} />
@@ -62,9 +60,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
                 </SimpleFormIterator>
             </ArrayInput>
             <BooleanInput source="isFileRequired" />
-
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

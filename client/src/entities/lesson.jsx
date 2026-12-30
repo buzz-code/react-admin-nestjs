@@ -1,7 +1,6 @@
 import {
     DateField,
     DateInput,
-    DateTimeInput,
     maxLength,
     NumberInput,
     ReferenceField,
@@ -98,7 +97,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
     const unique = useUnique({ dynamicFilter: { year: 'year' } });
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <NumberInput source="key" validate={[required(), unique()]} />
             <TextInput source="name" validate={[required(), maxLength(500)]} />
@@ -115,8 +113,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
             <TextInput source="comment" validate={[maxLength(1000)]} />
             <NumberInput source="howManyLessons" validate={minValue(0)} />
             <NumberInput source="order" />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

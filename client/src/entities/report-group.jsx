@@ -4,7 +4,6 @@ import {
     TextInput,
     ReferenceField,
     ReferenceManyCount,
-    DateTimeInput,
     required,
     maxLength,
 } from 'react-admin';
@@ -80,7 +79,6 @@ export const Datagrid = ({ isAdmin, children, ...props }) => {
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             <TextInput source="name" validate={[required(), maxLength(255)]} />
             <TextInput source="topic" validate={[required(), maxLength(255)]} />
             <CommonReferenceInput
@@ -103,8 +101,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
             />
             <CommonYearInput validate={required()} />
             <SignatureInput source="signatureData" label="חתימה דיגיטלית" validate={[required()]} />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

@@ -3,7 +3,6 @@ import {
     BooleanInput,
     DateField,
     DateInput,
-    DateTimeInput,
     maxLength,
     NullableBooleanInput,
     NumberField,
@@ -132,7 +131,6 @@ const lessonKeyAndName = (item) => `${item.name} (${item.key})`;
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <CommonReferenceInput
                 source="studentReferenceId"
@@ -167,8 +165,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
             <CommonFileDownloadButton source="fileData" label="הורד קובץ" />
             <BooleanInput source="isApproved" defaultValue={true} />
             <CommonYearInput />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };

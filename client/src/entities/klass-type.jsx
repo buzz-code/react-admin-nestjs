@@ -4,7 +4,6 @@ import {
     TextInput,
     ReferenceField,
     DateField,
-    DateTimeInput,
     required,
     maxLength,
 } from 'react-admin';
@@ -51,7 +50,6 @@ const klassTypeEnum = ['כיתת אם', 'מסלול', 'התמחות', 'אחר'];
 const Inputs = ({ isCreate, isAdmin }) => {
     return (
         <>
-            {!isCreate && isAdmin && <TextInput source="id" disabled />}
             {isAdmin && <CommonReferenceInput source="userId" reference="user" validate={required()} />}
             <NumberInput source="key" validate={required()} />
             <TextInput source="name" validate={[required(), maxLength(500)]} />
@@ -60,8 +58,6 @@ const Inputs = ({ isCreate, isAdmin }) => {
                 choices={klassTypeEnum.map((item) => ({ id: item, name: item }))}
             />
             <CommonReferenceInput source="teacherReferenceId" reference="teacher" dynamicFilter={filterByUserId} />
-            {!isCreate && isAdmin && <DateTimeInput source="createdAt" disabled />}
-            {!isCreate && isAdmin && <DateTimeInput source="updatedAt" disabled />}
         </>
     );
 };
