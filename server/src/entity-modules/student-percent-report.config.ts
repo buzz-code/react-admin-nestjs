@@ -1,4 +1,5 @@
 import { CrudRequest } from '@dataui/crud';
+import { IAuthenticatedUser } from '@shared/auth/auth.types';
 import { getUserIdFromUser } from '@shared/auth/auth.util';
 import { BaseEntityService } from '@shared/base-entity/base-entity.service';
 import { BaseEntityModuleOptions, Entity } from '@shared/base-entity/interface';
@@ -84,7 +85,13 @@ interface StudentPercentReportWithDates extends StudentPercentReport {
   debug?: IStudentPercentReportDebug;
 }
 class StudentPercentReportService<T extends Entity | StudentPercentReport> extends BaseEntityService<T> {
-  protected async populatePivotData(pivotName: string, list: T[], extra: any, filter: any, auth: any) {
+  protected async populatePivotData(
+    pivotName: string,
+    list: T[],
+    extra: any,
+    filter: CrudRequest['parsed']['filter'],
+    auth: IAuthenticatedUser,
+  ) {
     const data = list as StudentPercentReport[];
     const sprIds = data.map((item) => item.id);
     const sprMap: Record<string, StudentPercentReportWithDates> = data.reduce((a, b) => ({ ...a, [b.id]: b }), {});
@@ -174,7 +181,12 @@ class StudentPercentReportService<T extends Entity | StudentPercentReport> exten
           const attGradeEffect: IGradeEffect =
             gradeEffect?.effect || gradeEffect?.effectPercent ? gradeEffect : absCountEffect;
           item.attGradeEffect = attGradeEffect?.effectPercent || attGradeEffect?.effect || 0;
-          item.finalGrade = getDisplayGrade(item.gradeAvg, attGradeEffect, gradeNames, item.klass?.klassTypeReferenceId);
+          item.finalGrade = getDisplayGrade(
+            item.gradeAvg,
+            attGradeEffect,
+            gradeNames,
+            item.klass?.klassTypeReferenceId,
+          );
           item.finalAttendance = getDisplayAttendance(item.attPercents, attendanceNames);
         });
 

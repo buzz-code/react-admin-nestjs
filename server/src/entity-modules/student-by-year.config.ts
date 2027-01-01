@@ -74,11 +74,7 @@ class StudentByYearService<T extends Entity | StudentByYear> extends BaseEntityS
     const lessonIds = getAsNumberArray(extra?.lessonIds);
     const excludedLessonIds = getAsNumberArray(extra?.excludedLessonIds);
 
-    const headers = {
-      // add student tz and name to the headers
-    };
-
-    // Note: year is now a single number, not an array
+    const headers: Record<string, { value: string; label: string }> = {};
 
     const baseWhere = {
       ...this.buildBaseWhere(data, extra, filter),

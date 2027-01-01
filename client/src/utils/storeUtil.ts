@@ -1,15 +1,15 @@
 import { useStore } from 'react-admin';
 
-export interface ObjectStore {
-    value: any | null;
-    set: (value: any) => void;
+export interface ObjectStore<T> {
+    value: T | null;
+    set: (value: T) => void;
     clear: () => void;
 }
 
-export const useObjectStore = (storeKey: string): ObjectStore => {
-    const [value, setValue] = useStore<any | null>(storeKey, null);
+export const useObjectStore = <T = unknown>(storeKey: string): ObjectStore<T> => {
+    const [value, setValue] = useStore<T | null>(storeKey, null);
 
-    const set = (nextValue: any) => {
+    const set = (nextValue: T) => {
         setValue(nextValue);
     };
 
