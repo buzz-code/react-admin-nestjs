@@ -166,20 +166,6 @@ export const Inputs = ({ isCreate, isAdmin }) => {
     );
 };
 
-const importer = {
-    fields: [
-        'studentTz',
-        'teacherId',
-        'klassId',
-        'lessonId',
-        'year',
-        'reportDate',
-        'howManyLessons',
-        'absCount',
-        'comments',
-    ],
-};
-
 const entity = {
     Datagrid,
     Inputs,

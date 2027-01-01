@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { Box, Typography, Divider } from '@mui/material';
 import { TabbedForm, Toolbar, SaveButton, TextInput, useDataProvider, useNotify } from 'react-admin';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
@@ -14,7 +14,6 @@ const filterToQuery = (searchText) => {
 };
 
 export const TeacherSelector = ({ onTeacherSelected }) => {
-    const [teacherKey, setTeacherKey] = useState('');
     const dataProvider = useDataProvider();
     const notify = useNotify();
 
@@ -67,15 +66,10 @@ export const TeacherSelector = ({ onTeacherSelected }) => {
                             optionValue="tz"
                             optionText={teacherTzAndName}
                             filterToQuery={filterToQuery}
-                            onChange={(e) => setTeacherKey(e)}
                         />
                     </TabbedForm.Tab>
                     <TabbedForm.Tab label="תעודת זהות">
-                        <TextInput
-                            label="תז מורה"
-                            source="teacherKey"
-                            onChange={(e) => setTeacherKey(e.target.value)}
-                        />
+                        <TextInput label="תז מורה" source="teacherKey" />
                     </TabbedForm.Tab>
                 </TabbedForm>
             </Box>

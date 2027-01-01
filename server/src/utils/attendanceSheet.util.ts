@@ -1,5 +1,5 @@
 import * as ExcelJS from 'exceljs';
-import { DataSource, In } from 'typeorm';
+import { DataSource, EntityTarget, FindOptionsWhere, In } from 'typeorm';
 import { AttReport } from 'src/db/entities/AttReport.entity';
 import { Klass } from 'src/db/entities/Klass.entity';
 import { Lesson } from 'src/db/entities/Lesson.entity';
@@ -28,6 +28,9 @@ export interface SheetIssue {
   message: string;
 }
 
+/** A cell's own value, after formulas, rich text and links are unwrapped */
+export type SheetCellValue = string | boolean | ExcelJS.CellFormulaValue['result'] | null;
+
 export interface ParsedColumn {
   col: number;
   dateCell: string;
@@ -40,7 +43,7 @@ export interface ParsedBlock {
   teacherName: string | null;
   teacherCell: string;
   lessonKey: number | null;
-  lessonValue: any;
+  lessonValue: SheetCellValue;
   lessonCell: string;
   columns: ParsedColumn[];
 }
@@ -101,19 +104,20 @@ export interface AttendanceSheetImportResult {
   rows?: AttendanceSheetPreviewRow[];
 }
 
-const isEmpty = (value: any) => value === null || value === undefined;
+const isEmpty = (value: unknown) => value === null || value === undefined;
 
 // Reads a cell's own value: merged slave cells count as empty, formulas/rich text are unwrapped
-export function getCellValue(cell: ExcelJS.Cell): any {
+export function getCellValue(cell: ExcelJS.Cell): SheetCellValue {
   if (cell.isMerged && cell.master.address !== cell.address) {
     return null;
   }
-  let value: any = cell.value;
-  if (value && typeof value === 'object' && !(value instanceof Date)) {
-    if ('result' in value) value = value.result;
-    else if ('richText' in value) value = value.richText.map((part) => part.text).join('');
-    else if ('text' in value) value = value.text;
-    else if ('error' in value) value = String(value.error);
+  const raw = cell.value;
+  let value = raw as SheetCellValue;
+  if (raw && typeof raw === 'object' && !(raw instanceof Date)) {
+    if ('result' in raw) value = raw.result;
+    else if ('richText' in raw) value = raw.richText.map((part) => part.text).join('');
+    else if ('text' in raw) value = raw.text;
+    else if ('error' in raw) value = String(raw.error);
   }
   if (typeof value === 'string') {
     value = value.trim();
@@ -127,7 +131,7 @@ const toYmd = (year: number, month: number, day: number) => `${year}-${pad(month
 const isSaneYear = (year: number) => year >= 2000 && year <= 2100;
 
 // Accepts Excel dates, Excel serial numbers and dd/mm/yy or dd/mm/yyyy text; returns YYYY-MM-DD or null
-export function parseSheetDate(value: any): string | null {
+export function parseSheetDate(value: unknown): string | null {
   if (value instanceof Date) {
     if (isNaN(value.getTime()) || !isSaneYear(value.getUTCFullYear())) return null;
     return toYmd(value.getUTCFullYear(), value.getUTCMonth() + 1, value.getUTCDate());
@@ -150,14 +154,14 @@ export function parseSheetDate(value: any): string | null {
 }
 
 // null = empty cell, NaN = not a number
-export function parseSheetNumber(value: any): number | null {
+export function parseSheetNumber(value: unknown): number | null {
   if (isEmpty(value)) return null;
   if (typeof value === 'number') return value;
   if (typeof value === 'string' && /^\d+(\.\d+)?$/.test(value)) return Number(value);
   return NaN;
 }
 
-const parseTz = (value: any): string | null => (isEmpty(value) ? null : String(value).replace(/\s/g, ''));
+const parseTz = (value: unknown): string | null => (isEmpty(value) ? null : String(value).replace(/\s/g, ''));
 
 const isAttendanceSheet = (worksheet: ExcelJS.Worksheet) => {
   const label = getCellValue(worksheet.getCell(KLASS_LABEL_CELL));
@@ -282,9 +286,15 @@ export function parseAttendanceWorkbook(workbook: ExcelJS.Workbook): ParsedWorkb
 
 const uniq = <T>(values: T[]) => [...new Set(values.filter((v) => !isEmpty(v)))];
 
-const findByKeys = async <T>(dataSource: DataSource, entity: any, where: any, values: any[], field: string) => {
-  if (!values.length) return [] as T[];
-  return dataSource.getRepository(entity).find({ where: { ...where, [field]: In(values) } }) as Promise<T[]>;
+const findByKeys = async <T>(
+  dataSource: DataSource,
+  entity: EntityTarget<T>,
+  where: FindOptionsWhere<T>,
+  values: (string | number)[],
+  field: keyof T,
+): Promise<T[]> => {
+  if (!values.length) return [];
+  return dataSource.getRepository(entity).find({ where: { ...where, [field]: In(values) } });
 };
 
 const toDateKey = (value: string | Date) =>
